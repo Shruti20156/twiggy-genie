@@ -10,7 +10,6 @@ const protect = require("./middleware/authMiddleware");
 const userRoutes = require("./routes/userRoutes");
 const cartRoutes = require("./routes/cartRoutes");
 const orderRoutes = require("./routes/orderRoutes");
-const simulateOrderStatus = require("./services/orderSimulator");
 const recommendationRoutes = require("./routes/recommendationRoutes");
 const genieRoutes = require("./routes/genieRoutes");
 
@@ -53,9 +52,6 @@ const startServer = async () => {
 
   app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
-
-    // Run order simulator every 30 seconds
-    setInterval(simulateOrderStatus, 30000);
   });
 };
 

@@ -40,6 +40,10 @@ const orderSchema = new mongoose.Schema({
     ],
     default: "PLACED"
   },
+  status_updated_at: {
+    type: Date,
+    default: Date.now
+  },
   confirmation_id: {
     type: String,
     unique: true,

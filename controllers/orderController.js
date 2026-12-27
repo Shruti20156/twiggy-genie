@@ -251,6 +251,7 @@ const placeOrder = async (req, res) => {
 
     // Update status after successful validation
     order.status = "PLACED";
+    order.status_updated_at = new Date();
     order.confirmation_id = undefined;
     order.confirmation_expires_at = undefined;
 
@@ -299,6 +300,9 @@ const trackOrder = async (req, res) => {
         message: "Order not found"
       });
     }
+
+    // Automatically update order status based on elapsed time
+    await require("../services/orderSimulator")(order);
 
     res.json({
       success: true,

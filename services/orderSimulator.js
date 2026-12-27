@@ -1,33 +1,29 @@
 
 const Order = require("../models/Order");
 
-const simulateOrderStatus = async () => {
-  try {
-    const transitions = {
-      PLACED: "ACCEPTED",
-      ACCEPTED: "PREPARING",
-      PREPARING: "OUT_FOR_DELIVERY",
-      OUT_FOR_DELIVERY: "DELIVERED"
-    };
+const simulateOrderStatus = async (order) => {
+  const transitions = {
+    PLACED: { next: "ACCEPTED", seconds: 30 },
+    ACCEPTED: { next: "PREPARING", seconds: 30 },
+    PREPARING: { next: "OUT_FOR_DELIVERY", seconds: 30 },
+    OUT_FOR_DELIVERY: { next: "DELIVERED", seconds: 30 }
+  };
 
-    const orders = await Order.find({
-      status: {
-        $in: Object.keys(transitions)
-      }
-    });
-
-    for (const order of orders) {
-      order.status = transitions[order.status];
-      await order.save();
-
-      console.log(
-        `Order ${order._id} updated to ${order.status}`
-      );
-    }
-
-  } catch (error) {
-    console.error("Order simulator error:", error.message);
+  if (!order || !transitions[order.status]) {
+    return order;
   }
+
+  const transition = transitions[order.status];
+  const lastUpdated = order.status_updated_at || order.createdAt;
+  const elapsed = (Date.now() - new Date(lastUpdated).getTime()) / 1000;
+
+  if (elapsed >= transition.seconds) {
+    order.status = transition.next;
+    order.status_updated_at = new Date();
+    await order.save();
+  }
+
+  return order;
 };
 
 module.exports = simulateOrderStatus;
