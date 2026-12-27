@@ -1,0 +1,20 @@
+
+# Dependencies
+node_modules/
+frontend/node_modules/
+mcp-server/node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Frontend build
+frontend/dist/
+
+# Git
+.git/
+
+# Logs and coverage
+coverage/
+*.log
