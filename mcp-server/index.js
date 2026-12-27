@@ -109,5 +109,5 @@ app.all("/mcp", async (req, res) => {
 });
 
 app.get("/health", (_req, res) => res.json({ status: "ok", service: "twiggy-genie-mcp" }));
-const PORT = Number(process.env.MCP_PORT || 5001);
+const PORT = Number(process.env.PORT || process.env.MCP_PORT || 5001);
 app.listen(PORT, () => console.log(`Twiggy Genie MCP Streamable HTTP listening on ${PORT}/mcp`));
